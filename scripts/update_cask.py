@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -46,6 +47,12 @@ ASSETS = {
     },
 }
 
+RELEASE_URLS = {
+    (package, channel): f"https://api.github.com/repos/{config['repo']}/releases/{settings['release_api']}"
+    for package, config in ASSETS.items()
+    for channel, settings in config["channels"].items()
+}
+
 
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(
@@ -55,6 +62,11 @@ def fetch_json(url: str) -> dict:
             "User-Agent": "homebrew-fungi-updater",
         },
     )
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url in RELEASE_URLS.values():
+        if "\r" in token or "\n" in token:
+            raise ValueError("Invalid GITHUB_TOKEN")
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req) as response:
         return json.load(response)
 
@@ -103,9 +115,7 @@ def main() -> int:
 
     config = ASSETS[args.token]
     channel_config = config["channels"][args.channel]
-    release = fetch_json(
-        f"https://api.github.com/repos/{config['repo']}/releases/{channel_config['release_api']}"
-    )
+    release = fetch_json(RELEASE_URLS[args.token, args.channel])
 
     tag = release["tag_name"]
     release_assets = {asset["name"]: asset for asset in release["assets"]}
