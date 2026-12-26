@@ -43,6 +43,8 @@ jobs:
           fi
 
       - name: Update cask from latest fungi release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_cask.py fungi --channel "${{ steps.channel.outputs.channel }}"
 
       - name: Commit changes
