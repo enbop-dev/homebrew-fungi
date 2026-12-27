@@ -1,9 +1,9 @@
 cask "fungi-app" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.8.1+6"
-  sha256 arm:   "eda200fcba6c4f530b12b452407655c0db52de1f0991957e949929feaf9fc086",
-         intel: "6c85b3c96b524b6061620784741b9138586663584a7b3ec0f1e18ecbd9b97ad0"
+  version "0.8.1+7"
+  sha256 arm:   "bb4991083224d71b0387ac4f921edbf3cfca396d21804a21c704af3f1b16abf8",
+         intel: "f356dbae7d1fed61b37d5e85b8914b559554ff70b37cff95fbb486c768ad2e8b"
 
   url "https://github.com/enbop/fungi-app/releases/download/v#{version}/fungi-app-macos-#{arch}.tar.gz",
       verified: "github.com/enbop/fungi-app/"
